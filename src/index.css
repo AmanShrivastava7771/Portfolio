@@ -1,0 +1,157 @@
+*{
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-black: #0a0a0a;
+  --secondary-dark: #111111;
+  --neon-purple: #9333ea;
+  --neon-purple-light: #c084fc;
+  --neon-purple-glow: rgba(147, 51, 234, 0.5);
+  --text-white: #ffffff;
+  --text-gray: #a0a0a0;
+  --glass-bg: rgba(17, 17, 17, 0.6);
+  --glass-border: rgba(147, 51, 234, 0.2);
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--primary-black);
+  color: var(--text-white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Futuristic Neon Circuit Background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    /* Circuit lines - horizontal */
+    linear-gradient(90deg, transparent 49.8%, rgba(147, 51, 234, 0.06) 50%, transparent 50.2%),
+    linear-gradient(90deg, transparent 24.8%, rgba(192, 132, 252, 0.03) 25%, transparent 25.2%),
+    linear-gradient(90deg, transparent 74.8%, rgba(192, 132, 252, 0.03) 75%, transparent 75.2%),
+    /* Circuit lines - vertical */
+    linear-gradient(0deg, transparent 49.8%, rgba(147, 51, 234, 0.06) 50%, transparent 50.2%),
+    linear-gradient(0deg, transparent 24.8%, rgba(192, 132, 252, 0.03) 25%, transparent 25.2%),
+    linear-gradient(0deg, transparent 74.8%, rgba(192, 132, 252, 0.03) 75%, transparent 75.2%),
+    /* Diagonal circuit lines */
+    linear-gradient(45deg, transparent 49.7%, rgba(147, 51, 234, 0.04) 50%, transparent 50.3%),
+    linear-gradient(-45deg, transparent 49.7%, rgba(147, 51, 234, 0.04) 50%, transparent 50.3%),
+    /* Gradient overlay */
+    linear-gradient(135deg, rgba(147, 51, 234, 0.08) 0%, transparent 50%, rgba(192, 132, 252, 0.04) 100%);
+  background-size: 150px 150px, 300px 300px, 300px 300px, 150px 150px, 300px 300px, 300px 300px, 200px 200px, 200px 200px, 100% 100%;
+  z-index: -2;
+  pointer-events: none;
+  animation: circuitPulse 8s ease-in-out infinite;
+}
+
+@keyframes circuitPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* Dark overlay with zoom animation */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(10, 10, 10, 0.88);
+  z-index: -1;
+  pointer-events: none;
+  animation: zoomBreath 20s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes zoomBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--neon-purple) 0%, #7c3aed 100%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--neon-purple-light) 0%, var(--neon-purple) 100%);
+  box-shadow: 0 0 10px rgba(147, 51, 234, 0.5);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(147, 51, 234, 0.3);
+  color: var(--text-white);
+}
+
+/* Glass card base */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+}
+
+/* Neon glow utilities */
+.glow-purple {
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.3),
+              0 0 40px rgba(147, 51, 234, 0.1);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Parallax background helper */
+.parallax-bg {
+  will-change: transform;
+}
